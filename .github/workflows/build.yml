@@ -1,9 +1,10 @@
+name: Alfa147 APK Build
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Alfa Romeo 147 3D Koyu Tam Boyut 3sn v13
+      - name: Proje Dosyalarini Olustur
         run: |
           mkdir -p app/src/main/java/com/orneksirket/kapiuyari
           mkdir -p app/src/main/res/xml
@@ -55,8 +56,8 @@ jobs:
                   applicationId "com.orneksirket.kapiuyari"
                   minSdk 24
                   targetSdk 33
-                  versionCode 13
-                  versionName "3.3"
+                  versionCode 14
+                  versionName "3.4"
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -320,8 +321,7 @@ jobs:
                   }
 
                   val bilgi = TextView(this).apply {
-                      text = "Alfa Romeo 147 - 5 Kapı USB Uyarı
-1. Adım iznini açın, ardından 2. Adım ile servisi başlatın."
+                      text = "Alfa Romeo 147 - 5 Kapı USB Uyarı\n1. Adım iznini açın, ardından 2. Adım ile servisi başlatın."
                       textSize = 16f
                       setPadding(0, 0, 0, 30)
                   }
@@ -554,8 +554,7 @@ jobs:
                   val gelen = String(data, Charsets.UTF_8)
                   veriTamponu.append(gelen)
 
-                  var satirSonu = veriTamponu.indexOf("
-")
+                  var satirSonu = veriTamponu.indexOf("\\n")
                   while (satirSonu != -1) {
                       val satir = veriTamponu.substring(0, satirSonu).trim()
                       veriTamponu.delete(0, satirSonu + 1)
@@ -563,8 +562,7 @@ jobs:
                           val kod = satir.take(5)
                           mainHandler.post { durumGuncelle(kod) }
                       }
-                      satirSonu = veriTamponu.indexOf("
-")
+                      satirSonu = veriTamponu.indexOf("\\n")
                   }
               }
 
@@ -655,7 +653,6 @@ jobs:
               override fun onBind(intent: Intent?): IBinder? = null
           }
           EOF
-
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -666,5 +663,5 @@ jobs:
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Alfa147-KapiUyari-3D-Tam-v13
+          name: Alfa147-KapiUyari-3D-Tam-v14
           path: app/build/outputs/apk/debug/app-debug.apk
